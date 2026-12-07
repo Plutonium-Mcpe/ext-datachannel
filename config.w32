@@ -15,7 +15,7 @@ if (PHP_DATACHANNEL != 'no') {
 	) {
 		AC_DEFINE('HAVE_DATACHANNEL', 1, 'datachannel support enabled');
 
-		EXTENSION('datachannel', 'datachannel.cpp', null, '/DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 /EHsc /permissive- /std:c++20');
+		EXTENSION('datachannel', 'datachannel.cpp', null, '/DNOMINMAX /DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 /EHsc /permissive- /std:c++20');
 		ADD_SOURCES(configure_module_dirname + '/classes', 'Context.cpp PeerConnection.cpp DataChannel.cpp', 'datachannel');
 	} else {
 		WARNING('datachannel not enabled; libdatachannel not found in ' + PHP_LIBDATACHANNEL);
